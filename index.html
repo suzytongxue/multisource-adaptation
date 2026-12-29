@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The price of adaptation in classification with multiple sources</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zi-Yao Su studies the minimax risk of multisource transfer learning when a learner knows how many sources are informative but not which ones.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#f9f9f4">
+<meta name="author" content="Zi-Yao Su">
+<meta name="citation_title" content="The price of adaptation in classification with multiple sources">
+<meta name="citation_author" content="Zi-Yao Su">
+<meta name="citation_language" content="en">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://suzytongxue.github.io/multisource-adaptation/multisource-adaptation-v1.pdf">
+<meta name="citation_fulltext_html_url" content="https://suzytongxue.github.io/multisource-adaptation/paper.html">
+<meta name="citation_abstract_html_url" content="https://suzytongxue.github.io/multisource-adaptation/">
+<meta name="citation_abstract" content="We study binary classification with independent labeled samples of equal size from N sources. Suppose the same classifier minimizes the error rate in a given class on every source and on the target population. A competitor with a much higher target error rate may still be nearly as accurate on most sources. We ask how much it helps to know which sources reveal this difference. A classifier&#x27;s excess risk on a population is the gap between its error rate and the minimum in the class. Suppose, for example, that we have no target data and that on each of k sources this gap is at least half the target gap for every classifier in the class. We give an algorithm that, without knowing k, attains the best rate available to a learner told only k. Knowing which k sources these are can be far more valuable. For a class of VC dimension d ≤ N, this information reduces the minimax expected excess risk on the target by a factor of order (N/d)^(1/4) when k ≍ √(Nd). More generally, we allow labeled target data and guarantees that vary with the source and the size of the target gap. For any such list of guarantees, we determine the minimax rates with and without knowing which guarantee applies to each source. Even without the list, our algorithm attains the rate for a learner who knows the list alone. In the absence of target data, the example above already gives the largest possible gain from knowing the assignment, up to constant factors.">
+<meta name="citation_keywords" content="multisource transfer learning; binary classification; minimax rates; excess risk; VC dimension; price of adaptation; multitask learning; source selection">
+<meta name="DC.type" content="Text">
+<meta name="DC.title" content="The price of adaptation in classification with multiple sources">
+<meta name="DC.creator" content="Zi-Yao Su">
+<meta name="DC.language" content="en">
+<meta name="DC.identifier" content="https://suzytongxue.github.io/multisource-adaptation/">
+<meta name="DC.issued" content="2026-12-29">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The price of adaptation in classification with multiple sources">
+<meta name="twitter:description" content="Zi-Yao Su studies the minimax risk of multisource transfer learning when a learner knows how many sources are informative but not which ones.">
+<meta name="twitter:image" content="https://suzytongxue.github.io/multisource-adaptation/assets/cover.png">
+<meta property="og:title" content="The price of adaptation in classification with multiple sources">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://suzytongxue.github.io/multisource-adaptation/">
+<meta property="og:description" content="Zi-Yao Su studies the minimax risk of multisource transfer learning when a learner knows how many sources are informative but not which ones.">
+<meta property="og:image" content="https://suzytongxue.github.io/multisource-adaptation/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The price of adaptation in classification with multiple sources by Zi-Yao Su">
+<meta property="article:published_time" content="2026-12-29">
+<link rel="canonical" href="https://suzytongxue.github.io/multisource-adaptation/">
+<link rel="alternate" hreflang="en" href="https://suzytongxue.github.io/multisource-adaptation/">
+<link rel="alternate" hreflang="zh-Hans" href="https://suzytongxue.github.io/multisource-adaptation/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://suzytongxue.github.io/multisource-adaptation/">
+<link rel="alternate" type="application/pdf" title="The price of adaptation in classification with multiple sources" href="multisource-adaptation-v1.pdf">
+<link rel="alternate" type="application/x-bibtex" href="citation.bib">
+<link rel="related" type="text/plain" title="Results and assumptions in plain text" href="results.txt">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://suzytongxue.github.io/multisource-adaptation/#preprint",
+  "name": "The price of adaptation in classification with multiple sources",
+  "headline": "The price of adaptation in classification with multiple sources",
+  "author": {
+    "@type": "Person",
+    "givenName": "Zi-Yao",
+    "familyName": "Su",
+    "name": "Zi-Yao Su"
+  },
+  "abstract": "We study binary classification with independent labeled samples of equal size from N sources. Suppose the same classifier minimizes the error rate in a given class on every source and on the target population. A competitor with a much higher target error rate may still be nearly as accurate on most sources. We ask how much it helps to know which sources reveal this difference. A classifier's excess risk on a population is the gap between its error rate and the minimum in the class. Suppose, for example, that we have no target data and that on each of k sources this gap is at least half the target gap for every classifier in the class. We give an algorithm that, without knowing k, attains the best rate available to a learner told only k. Knowing which k sources these are can be far more valuable. For a class of VC dimension d ≤ N, this information reduces the minimax expected excess risk on the target by a factor of order (N/d)^(1/4) when k ≍ √(Nd). More generally, we allow labeled target data and guarantees that vary with the source and the size of the target gap. For any such list of guarantees, we determine the minimax rates with and without knowing which guarantee applies to each source. Even without the list, our algorithm attains the rate for a learner who knows the list alone. In the absence of target data, the example above already gives the largest possible gain from knowing the assignment, up to constant factors.",
+  "description": "Zi-Yao Su studies the minimax risk of multisource transfer learning when a learner knows how many sources are informative but not which ones.",
+  "url": "https://suzytongxue.github.io/multisource-adaptation/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "numberOfPages": 43,
+  "version": "1",
+  "creativeWorkStatus": "Preprint",
+  "keywords": [
+    "multisource transfer learning",
+    "binary classification",
+    "minimax rates",
+    "excess risk",
+    "VC dimension",
+    "price of adaptation",
+    "multitask learning",
+    "source selection"
+  ],
+  "image": "https://suzytongxue.github.io/multisource-adaptation/assets/cover.png",
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://suzytongxue.github.io/multisource-adaptation/multisource-adaptation-v1.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://suzytongxue.github.io/multisource-adaptation/paper.html",
+      "encodingFormat": "text/html"
+    }
+  ],
+  "datePublished": "2026-12-29"
+}</script>
+</head>
+<body class="index" id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap"><a class="brand" href="index.html" aria-label="Statistical learning theory · Paper overview"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 6C16 6 14 18 29 18M5 18H29M5 30C16 30 14 18 29 18" stroke="#106654" stroke-width="2.4"/><g fill="#106654"><circle cx="5" cy="6" r="3.3"/><circle cx="5" cy="30" r="3.3"/><circle cx="29" cy="18" r="5.5"/></g><circle cx="5" cy="18" r="3.5" fill="#b44921"/></svg><span>Statistical learning theory</span></a><nav aria-label="Main navigation"><a href="#results">Results</a><a href="paper.html">Full text</a><a href="#cite">Cite</a><a href="zh.html">中文导读</a></nav></header>
+<main id="main" class="wrap">
+<div class="front">
+  <header class="hero">
+    <div class="eyebrow">Binary classification <span class="dot"></span> Transfer learning</div>
+    <h1>The price of adaptation in classification with multiple sources</h1>
+    <p class="byline"><strong>Zi-Yao Su</strong> <span>Preprint v1 · 29 December 2026</span></p>
+    <div class="actions"><a class="button solid" href="multisource-adaptation-v1.pdf"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2h7l5 5v11H4zM11 2v5h5M7 11h6M7 14h4"/></svg> Read PDF <span>43 pp.</span></a>
+    <a class="button outline" href="paper.html">Read HTML <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
+    <a class="under" href="selected-results.pdf">One-page guide</a></div>
+  </header>
+  <figure class="demo">
+    <fieldset><legend class="sr-only">What does the learner know?</legend>
+    <input type="radio" name="mode" id="count" value="count" class="sr-only">
+    <input type="radio" name="mode" id="assignment" value="assignment" class="sr-only" checked>
+    <div class="ends"><span>16 sources</span><span>Target</span></div>
+    <svg class="streams" viewBox="0 0 352 202" role="img" aria-label="Sixteen source samples lead to the same target. Four sources carry the specified guarantee. Switch between knowing their number and knowing their identities.">
+      <g class="axes"><path d="M11 9H5v182h6 M105 10v180M180 10v180M255 10v180"/></g>
+      <g class="links"><g class="regular"><path d="M33 10 C154 10 165 100 309 100"/><circle cx="33" cy="10" r="3.3"/></g><g class="highlight"><path d="M33 22 C154 22 165 100 309 100"/><circle class="ring" cx="33" cy="22" r="5.1"/><circle cx="33" cy="22" r="3.3"/></g><g class="regular"><path d="M33 34 C154 34 165 100 309 100"/><circle cx="33" cy="34" r="3.3"/></g><g class="regular"><path d="M33 46 C154 46 165 100 309 100"/><circle cx="33" cy="46" r="3.3"/></g><g class="regular"><path d="M33 58 C154 58 165 100 309 100"/><circle cx="33" cy="58" r="3.3"/></g><g class="highlight"><path d="M33 70 C154 70 165 100 309 100"/><circle class="ring" cx="33" cy="70" r="5.1"/><circle cx="33" cy="70" r="3.3"/></g><g class="regular"><path d="M33 82 C154 82 165 100 309 100"/><circle cx="33" cy="82" r="3.3"/></g><g class="regular"><path d="M33 94 C154 94 165 100 309 100"/><circle cx="33" cy="94" r="3.3"/></g><g class="regular"><path d="M33 106 C154 106 165 100 309 100"/><circle cx="33" cy="106" r="3.3"/></g><g class="regular"><path d="M33 118 C154 118 165 100 309 100"/><circle cx="33" cy="118" r="3.3"/></g><g class="highlight"><path d="M33 130 C154 130 165 100 309 100"/><circle class="ring" cx="33" cy="130" r="5.1"/><circle cx="33" cy="130" r="3.3"/></g><g class="regular"><path d="M33 142 C154 142 165 100 309 100"/><circle cx="33" cy="142" r="3.3"/></g><g class="regular"><path d="M33 154 C154 154 165 100 309 100"/><circle cx="33" cy="154" r="3.3"/></g><g class="highlight"><path d="M33 166 C154 166 165 100 309 100"/><circle class="ring" cx="33" cy="166" r="5.1"/><circle cx="33" cy="166" r="3.3"/></g><g class="regular"><path d="M33 178 C154 178 165 100 309 100"/><circle cx="33" cy="178" r="3.3"/></g><g class="regular"><path d="M33 190 C154 190 165 100 309 100"/><circle cx="33" cy="190" r="3.3"/></g></g>
+      <circle cx="314" cy="100" r="27" fill="#f9f9f4" stroke="currentColor" opacity=".42"/>
+      <circle cx="314" cy="100" r="20" fill="currentColor"/>
+      <text text-anchor="middle" x="314" y="106.5" fill="white" font-family="Georgia,serif" font-style="italic" font-size="20">Q</text>
+    </svg>
+    <div class="choice"><label for="count">How many</label><label for="assignment">Which ones</label></div>
+    <div class="explain" aria-live="polite"><span class="when-which">The oracle knows which four sources have the guarantee.</span><span class="when-count">Four sources have the guarantee. Their identities are unknown.</span></div>
+    </fieldset></figure>
+  <section id="abstract" class="abstract essay">
+    <h2>Abstract</h2>
+    <p>We study binary classification with independent labeled samples of equal size from <math data-tex="N"><mrow><mi>N</mi></mrow></math> sources. Suppose the same classifier minimizes the error rate in a given class on every source and on the target population. A competitor with a much higher target error rate may still be nearly as accurate on most sources. We ask how much it helps to know which sources reveal this difference.</p>
+<p>A classifier’s excess risk on a population is the gap between its error rate and the minimum in the class. Suppose, for example, that we have no target data and that on each of <math data-tex="k"><mrow><mi>k</mi></mrow></math> sources this gap is at least half the target gap for every classifier in the class. We give an algorithm that, without knowing <math data-tex="k"><mrow><mi>k</mi></mrow></math>, attains the best rate available to a learner told only <math data-tex="k"><mrow><mi>k</mi></mrow></math>. Knowing <em>which</em> <math data-tex="k"><mrow><mi>k</mi></mrow></math> sources these are can be far more valuable. For a class of VC dimension <math data-tex="d\leqslant N"><mrow><mi>d</mi><mo>⩽</mo><mi>N</mi></mrow></math>, this information reduces the minimax expected excess risk on the target by a factor of order <math data-tex="(N/d)^{1/4}"><mrow><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>d</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup></mrow></math> when <math data-tex="k\asymp\sqrt{Nd}"><mrow><mi>k</mi><mo>≍</mo><msqrt><mrow><mi>N</mi><mi>d</mi></mrow></msqrt></mrow></math>.</p>
+<p>More generally, we allow labeled target data and guarantees that vary with the source and the size of the target gap. For any such list of guarantees, we determine the minimax rates with and without knowing which guarantee applies to each source. Even without the list, our algorithm attains the rate for a learner who knows the list alone. In the absence of target data, the example above already gives the largest possible gain from knowing the assignment, up to constant factors.</p>
+  </section>
+  <aside class="margin" aria-label="Main finding">
+    <h2 class="eyebrow">The price of adaptation</h2>
+    <div class="bigmath"><div class="math-scroll"><math data-tex="\max\{1,(N/d)^{1/4}\}" display="block"><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>d</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup><mo stretchy="false">}</mo></mrow></math></div></div>
+    <p>The worst-case order of the gain from knowing the assignment of guarantees, for expected excess risk with no target data and no common positive lower bound.</p>
+    <a class="under" href="#price">See the assumptions ↓</a>
+    <div class="topics"><h3>Keywords</h3><p>Multisource transfer learning, minimax excess risk, binary classification, VC dimension, source selection</p>
+    <h3>MSC 2020</h3><p>62H30 · 62C20 · 68Q32</p></div>
+  </aside>
+</div>
+<section class="results" id="results">
+  <div class="section-head"><h2>Results and proofs</h2><a href="selected-results.pdf">One-page PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a></div>
+  <p class="setup">There are <math data-tex="N"><mrow><mi>N</mi></mrow></math> sources with <math data-tex="n"><mrow><mi>n</mi></mrow></math> labeled examples each and <math data-tex="n_Q"><mrow><msub><mi>n</mi><mi>Q</mi></msub></mrow></math> labeled target examples. Observations are independent. The classifier class is countable with finite VC dimension <math data-tex="d \geqslant 1"><mrow><mi>d</mi><mo>⩾</mo><mn>1</mn></mrow></math>. One classifier minimizes risk in the class on every population. Each observation’s source is known.</p>
+  <article id="adaptation" class="finding">
+    <div class="locator"><a class="eyebrow" href="paper.html#theorem-2-1">Theorem 2.1 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a href="multisource-adaptation-v1.pdf#page=9">PDF · page 9</a></div>
+    <div class="essay">
+      <h3>Can one learner adapt to unknown source guarantees?</h3>
+      <p>Yes, under the paper’s assumptions. A guarantee <math data-tex="b_i(v)"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></math> gives a lower bound on one source’s excess risk whenever a classifier in the class has target excess risk <math data-tex="v"><mrow><mi>v</mi></mrow></math>. Each <math data-tex="b_i"><mrow><msub><mi>b</mi><mi>i</mi></msub></mrow></math> maps <math data-tex="[0,1]"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math> continuously into <math data-tex="[0,1]"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math>, with <math data-tex="b_i(v)/v"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>v</mi></mrow></math> nondecreasing for <math data-tex="v&gt;0"><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. A single assignment of the guarantees must work for all classifiers.</p>
+      <p>Without knowing the list of transfer guarantees, a single learner matches, up to universal constants, the minimax rate attainable with the list alone. The same rule works for expected excess risk and high-probability bounds. It needs no confidence level as input.</p>
+      <p>For each pair of classifiers, four tests look for evidence in the target sample, the sum of all source scores, the largest positive source scores and a smoothed comparison of opposite tails. A large margin on just one source can matter even when the pooled score is small.</p>
+      <p>Theorem 2.1 expresses both minimax rates as thresholds. For a target gap <math data-tex="v"><mrow><mi>v</mi></mrow></math>, the oracle can use the information <math data-tex="n_Qv^2+n\sum_i b_i(v)^2"><mrow><msub><mi>n</mi><mi>Q</mi></msub><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>v</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></math>. The paper gives a second information function that accounts for the uncertainty in the assignment. The rate in each case is the first gap at which the relevant information reaches the complexity level <math data-tex="D"><mrow><mi>D</mi></mrow></math>, capped at one.</p>
+      <p class="read-next">Read <a href="paper.html#equation-2-5">the information function</a>, <a href="paper.html#equation-3-2">the four tests</a> and the <a href="paper.html#section-7">upper</a> and <a href="paper.html#section-8">lower bounds</a>.</p>
+    </div>
+  </article>
+  <article id="price" class="finding">
+    <div class="locator"><a class="eyebrow" href="paper.html#theorem-2-2">Theorem 2.2 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a href="multisource-adaptation-v1.pdf#page=10">PDF · page 10</a></div>
+    <div class="essay">
+      <h3>How large can the advantage of knowing the assignment be?</h3>
+      <p>The oracle knows which source has each guarantee. Suppose every guarantee satisfies <math data-tex="b_i(v)\geqslant(v/2)^\rho"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>⩾</mo><mo stretchy="false">(</mo><mi>v</mi><mi mathvariant="normal">/</mi><mn>2</mn><msup><mo stretchy="false">)</mo><mi>ρ</mi></msup></mrow></math> with <math data-tex="1\leqslant \rho\leqslant\infty"><mrow><mn>1</mn><mo>⩽</mo><mi>ρ</mi><mo>⩽</mo><mi mathvariant="normal">∞</mi></mrow></math>. Write <math data-tex="D=d"><mrow><mi>D</mi><mo>=</mo><mi>d</mi></mrow></math> for expectation and <math data-tex="D=d+\log(1/\delta)"><mrow><mi>D</mi><mo>=</mo><mi>d</mi><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>δ</mi><mo stretchy="false">)</mo></mrow></math> for the <math data-tex="(1-\delta)"><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow></math>-quantile, with <math data-tex="0&lt;\delta\leqslant1/16"><mrow><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>⩽</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>16</mn></mrow></math>.</p>
+      <p>Relative to the oracle, the largest ratio for a learner given the list and the optimal worst-case ratio for a learner given neither list nor assignment have the same order.</p>
+    <div class="wide-eq duo"><div class="math-scroll"><math data-tex="L=\min\left\{\frac{N}{D},\frac{Nn}{n_Q},\left(\frac{Nn}{D}\right)^{1-1/\rho}\right\}," display="block"><mrow><mi>L</mi><mo>=</mo><mi>min</mi><mo>⁡</mo><mrow><mo fence="true">{</mo><mfrac><mi>N</mi><mi>D</mi></mfrac><mo separator="true">,</mo><mfrac><mrow><mi>N</mi><mi>n</mi></mrow><msub><mi>n</mi><mi>Q</mi></msub></mfrac><mo separator="true">,</mo><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>N</mi><mi>n</mi></mrow><mi>D</mi></mfrac><mo fence="true">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>ρ</mi></mrow></msup><mo fence="true">}</mo></mrow><mo separator="true">,</mo></mrow></math></div><div class="math-scroll"><math data-tex="\Gamma_{\mathrm{perm}}\asymp\Gamma_{\mathrm{ad}}\asymp [\max\{1,L\}]^{1/4}." display="block"><mrow><msub><mi mathvariant="normal">Γ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>≍</mo><msub><mi mathvariant="normal">Γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≍</mo><mo stretchy="false">[</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>L</mi><mo stretchy="false">}</mo><msup><mo stretchy="false">]</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup><mi mathvariant="normal">.</mi></mrow></math></div></div>
+      <p>Take <math data-tex="Nn/n_Q=\infty"><mrow><mi>N</mi><mi>n</mi><mi mathvariant="normal">/</mi><msub><mi>n</mi><mi>Q</mi></msub><mo>=</mo><mi mathvariant="normal">∞</mi></mrow></math> when <math data-tex="n_Q=0"><mrow><msub><mi>n</mi><mi>Q</mi></msub><mo>=</mo><mn>0</mn></mrow></math>, and <math data-tex="1/\infty=0"><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi mathvariant="normal">∞</mi><mo>=</mo><mn>0</mn></mrow></math>. With no target data and <math data-tex="\rho=\infty"><mrow><mi>ρ</mi><mo>=</mo><mi mathvariant="normal">∞</mi></mrow></math>, this gives the fourth-root dependence on the number of sources relative to <math data-tex="D"><mrow><mi>D</mi></mrow></math>. For fixed <math data-tex="\rho&gt;1"><mrow><mi>ρ</mi><mo>&gt;</mo><mn>1</mn></mrow></math>, the oracle rate is uniformly attainable exactly when <math data-tex="N=O(\max\{D,n_Q/n\})"><mrow><mi>N</mi><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>D</mi><mo separator="true">,</mo><msub><mi>n</mi><mi>Q</mi></msub><mi mathvariant="normal">/</mi><mi>n</mi><mo stretchy="false">}</mo><mo stretchy="false">)</mo></mrow></math>.</p>
+      <p class="read-next"><a href="paper.html#section-9">Proof in Section 9</a></p>
+    </div>
+  </article>
+  <article id="informative" class="finding">
+    <div class="locator"><a class="eyebrow" href="paper.html#corollary-2-1">Corollary 2.1 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a href="multisource-adaptation-v1.pdf#page=11">PDF · page 11</a></div>
+    <div class="essay">
+      <h3>What is the minimax excess risk with <i>k</i> informative sources and no target data?</h3>
+      <p>Suppose <math data-tex="n_Q=0"><mrow><msub><mi>n</mi><mi>Q</mi></msub><mo>=</mo><mn>0</mn></mrow></math>. For <math data-tex="k"><mrow><mi>k</mi></mrow></math> sources the guarantee is <math data-tex="v/2"><mrow><mi>v</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></math>. For the rest it is zero, which leaves open how useful they may be. Set</p>
+      <div class="wide-eq"><div class="math-scroll"><math data-tex="a=\sqrt{\frac{D}{kn}},\qquad b=\sqrt{\frac{1}{n}\log\left(1+\frac{ND}{k^2}\right)}." display="block"><mrow><mi>a</mi><mo>=</mo><msqrt><mfrac><mi>D</mi><mrow><mi>k</mi><mi>n</mi></mrow></mfrac></msqrt><mo separator="true">,</mo><mspace width="2em"/><mi>b</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mi>log</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>N</mi><mi>D</mi></mrow><msup><mi>k</mi><mn>2</mn></msup></mfrac><mo fence="true">)</mo></mrow></mrow></msqrt><mi mathvariant="normal">.</mi></mrow></math></div></div>
+      <p>The oracle risk has order <math data-tex="\min\{1,a\}"><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">}</mo></mrow></math>. Knowing only <math data-tex="k"><mrow><mi>k</mi></mrow></math> gives order <math data-tex="\min\{1,\max\{a,b\}\}"><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">}</mo><mo stretchy="false">}</mo></mrow></math>. The same order is attainable without knowing <math data-tex="k"><mrow><mi>k</mi></mrow></math>. For <math data-tex="N\geqslant D"><mrow><mi>N</mi><mo>⩾</mo><mi>D</mi></mrow></math>, taking <math data-tex="k\asymp\sqrt{ND}"><mrow><mi>k</mi><mo>≍</mo><msqrt><mrow><mi>N</mi><mi>D</mi></mrow></msqrt></mrow></math> realizes the worst-case gain of order <math data-tex="(N/D)^{1/4}"><mrow><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>D</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup></mrow></math>.</p>
+      <p class="read-next"><a href="paper.html#proof-1">Read the proof of Corollary 2.1</a></p>
+    </div>
+  </article>
+  <article id="pooling" class="finding">
+    <div class="locator"><a class="eyebrow" href="paper.html#proposition-2-1">Proposition 2.1 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a href="multisource-adaptation-v1.pdf#page=12">PDF · page 12</a></div>
+    <div class="essay">
+      <h3>When does pooling the source samples fail?</h3>
+      <p>Suppose <math data-tex="d=1"><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow></math>, there are no target data and <math data-tex="k"><mrow><mi>k</mi></mrow></math> sources have the guarantee <math data-tex="v/2"><mrow><mi>v</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></math> while the others have zero guarantees. Pooled empirical risk minimization has worst-case expected excess risk of order <math data-tex="\min\{1,\sqrt N/(k\sqrt n)\}"><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><msqrt><mi>N</mi></msqrt><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>k</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow></math>. At <math data-tex="n=N"><mrow><mi>n</mi><mo>=</mo><mi>N</mi></mrow></math>, pooling can be inconsistent with one informative source. With about <math data-tex="\sqrt N"><mrow><msqrt><mi>N</mi></msqrt></mrow></math> informative sources, pooling already matches the best rate available without the assignment.</p>
+      <div class="compare"><table><caption>Orders of worst-case expected excess risk</caption><thead><tr><th scope="col">Informative sources</th><th scope="col">Pooled ERM</th><th scope="col">Count only</th><th scope="col">Oracle</th></tr></thead><tbody><tr><th scope="row"><math data-tex="k=1"><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math></th><td><math data-tex="1"><mrow><mn>1</mn></mrow></math></td><td><math data-tex="\sqrt{(\log N)/N}"><mrow><msqrt><mrow><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>N</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>N</mi></mrow></msqrt></mrow></math></td><td><math data-tex="N^{-1/2}"><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></math></td></tr><tr><th scope="row"><math data-tex="k\asymp\sqrt N"><mrow><mi>k</mi><mo>≍</mo><msqrt><mi>N</mi></msqrt></mrow></math></th><td><math data-tex="N^{-1/2}"><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></math></td><td><math data-tex="N^{-1/2}"><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></math></td><td><math data-tex="N^{-3/4}"><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup></mrow></math></td></tr></tbody></table></div>
+      <p class="read-next">See <a href="paper.html#appendix-A">the pooling proof</a> and <a href="paper.html#remark-B-4">Remark B.4</a>.</p>
+    </div>
+  </article>
+</section>
+<section id="context" class="context finding">
+  <div class="locator"><span class="eyebrow">Related work</span><a href="paper.html#references">39 references <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a></div>
+  <div class="essay">
+    <h2>How does this relate to multitask learning?</h2>
+    <p><a href="paper.html#ref-HKpre">Hanneke and Kpotufe (2022)</a> studied how a ranking of sources can help transfer learning. <a href="paper.html#ref-HX">Hanneke and Xu (2026)</a> asked which rates a single learner can attain from data alone. This preprint treats equal source sample sizes and Bernstein class exponent zero. The general case with a positive Bernstein exponent remains open here.</p>
+    <p><a href="paper.html#ref-CM">Chakraborty and Maity (2026)</a> study adaptation to unknown source biases in parameter estimation. Here, the loss is target excess classification risk under a shared optimal classifier. The worst-case ratio stays bounded for a fixed number of sources.</p>
+    <p class="read-next"><a href="paper.html#appendix-B">Further comparisons</a> · <a href="paper.html#remark-B-5">Connection to submatrix detection</a></p>
+  </div>
+</section>
+<section id="cite" class="citebox">
+  <h2>Citation and files</h2><div class="filecols"><div>
+  <p class="biblio" lang="en">Su, Zi-Yao (2026). <i>The price of adaptation in classification with multiple sources</i>. Preprint, version 1. <a href="https://suzytongxue.github.io/multisource-adaptation/">https://suzytongxue.github.io/multisource-adaptation/</a></p>
+  <nav class="downloads" aria-label="Download citation"><a href="citation.bib" download>BibTeX ↓</a><a href="citation.ris" download>RIS ↓</a><a href="citation.json" download>CSL-JSON ↓</a><a href="CITATION.cff" download>CFF ↓</a></nav></div>
+  <div class="filelist"><a href="multisource-adaptation-v1.pdf">Paper PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="paper.html">Full HTML <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="selected-results.pdf">One-page guide <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="results.txt">Results TXT <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="SHA256SUMS.txt">Checksums <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a></div></div>
+  <p class="statement"><a href="paper.html#ai-statement">The author’s statement on AI use appears on page 41.</a></p></section>
+</main>
+
+<footer class="end wrap"><span>Zi-Yao Su <span class="dot"></span> Preprint v1</span><a href="https://github.com/suzytongxue/multisource-adaptation/releases/tag/v1" rel="noreferrer">GitHub v1 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

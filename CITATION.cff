@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint by Zi-Yao Su."
+title: "The price of adaptation in classification with multiple sources"
+authors:
+  - family-names: "Su"
+    given-names: "Zi-Yao"
+version: "1"
+date-released: "2026-12-29"
+url: "https://suzytongxue.github.io/multisource-adaptation/"
+preferred-citation:
+  type: unpublished
+  title: "The price of adaptation in classification with multiple sources"
+  authors:
+    - family-names: "Su"
+      given-names: "Zi-Yao"
+  version: "1"
+  notes: "Preprint, version 1"
+  year: 2026
+  date-published: "2026-12-29"
+  url: "https://suzytongxue.github.io/multisource-adaptation/"

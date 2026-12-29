@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>多源分类中的自适应代价 · Zi-Yao Su 中文导读</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="多源迁移学习中，知道有多少个来源提供保证和知道具体是哪些来源，差别有多大？本文导读给出二分类的极小极大速率、合并样本的局限和证明位置。">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#f9f9f4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="多源分类中的自适应代价 · Zi-Yao Su 中文导读">
+<meta name="twitter:description" content="多源迁移学习中，知道有多少个来源提供保证和知道具体是哪些来源，差别有多大？本文导读给出二分类的极小极大速率、合并样本的局限和证明位置。">
+<meta name="twitter:image" content="https://suzytongxue.github.io/multisource-adaptation/assets/cover.png">
+<meta property="og:title" content="多源分类中的自适应代价 · Zi-Yao Su 中文导读">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://suzytongxue.github.io/multisource-adaptation/zh.html">
+<meta property="og:description" content="多源迁移学习中，知道有多少个来源提供保证和知道具体是哪些来源，差别有多大？本文导读给出二分类的极小极大速率、合并样本的局限和证明位置。">
+<meta property="og:image" content="https://suzytongxue.github.io/multisource-adaptation/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The price of adaptation in classification with multiple sources by Zi-Yao Su">
+<meta property="article:published_time" content="2026-12-29">
+<link rel="canonical" href="https://suzytongxue.github.io/multisource-adaptation/zh.html">
+<link rel="alternate" hreflang="en" href="https://suzytongxue.github.io/multisource-adaptation/">
+<link rel="alternate" hreflang="zh-Hans" href="https://suzytongxue.github.io/multisource-adaptation/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://suzytongxue.github.io/multisource-adaptation/">
+<link rel="alternate" type="application/pdf" title="The price of adaptation in classification with multiple sources" href="multisource-adaptation-v1.pdf">
+<link rel="alternate" type="application/x-bibtex" href="citation.bib">
+<link rel="related" type="text/plain" title="Results and assumptions in plain text" href="results.txt">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "多源分类中的自适应代价 · Zi-Yao Su 中文导读",
+  "url": "https://suzytongxue.github.io/multisource-adaptation/zh.html",
+  "inLanguage": "zh-Hans",
+  "mainEntity": {
+    "@id": "https://suzytongxue.github.io/multisource-adaptation/#preprint",
+    "name": "The price of adaptation in classification with multiple sources",
+    "url": "https://suzytongxue.github.io/multisource-adaptation/"
+  }
+}</script>
+</head>
+<body class="zh" id="top"><a class="skip" href="#main">跳转到正文</a>
+<header class="bar wrap"><a class="brand" href="index.html" aria-label="统计学习理论 · 论文首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 6C16 6 14 18 29 18M5 18H29M5 30C16 30 14 18 29 18" stroke="#106654" stroke-width="2.4"/><g fill="#106654"><circle cx="5" cy="6" r="3.3"/><circle cx="5" cy="30" r="3.3"/><circle cx="29" cy="18" r="5.5"/></g><circle cx="5" cy="18" r="3.5" fill="#b44921"/></svg><span>统计学习理论</span></a><nav aria-label="主导航"><a href="#results">主要结果</a><a href="paper.html">英文全文</a><a href="#cite">引用</a><a href="index.html">English</a></nav></header>
+<main id="main" class="wrap">
+<div class="front">
+  <header class="hero">
+    <div class="eyebrow">多源迁移学习 <span class="dot"></span> 中文导读</div>
+    <h1>多源分类中的<br>自适应代价</h1>
+    <p lang="en" class="english-title">The price of adaptation in classification with multiple sources</p>
+    <p class="byline"><strong>Zi-Yao Su</strong><span>英文预印本 v1 · 2026 年 12 月 29 日</span></p>
+    <div class="actions"><a class="button solid" href="multisource-adaptation-v1.pdf"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2h7l5 5v11H4zM11 2v5h5M7 11h6M7 14h4"/></svg> 论文 PDF <span>43 页</span></a>
+    <a class="button outline" href="paper.html">英文全文 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a class="under" href="selected-results.pdf">一页英文导读</a></div>
+  </header>
+  <figure class="demo">
+    <fieldset><legend class="sr-only">学习者知道什么？</legend>
+    <input type="radio" name="mode" id="count" value="count" class="sr-only">
+    <input type="radio" name="mode" id="assignment" value="assignment" class="sr-only" checked>
+    <div class="ends"><span>16 个来源</span><span>目标总体</span></div>
+    <svg class="streams" viewBox="0 0 352 202" role="img" aria-label="16 个来源指向同一目标。切换两种已知信息，比较仅知道数量和知道具体来源的区别。">
+      <g class="axes"><path d="M11 9H5v182h6 M105 10v180M180 10v180M255 10v180"/></g>
+      <g class="links"><g class="regular"><path d="M33 10 C154 10 165 100 309 100"/><circle cx="33" cy="10" r="3.3"/></g><g class="highlight"><path d="M33 22 C154 22 165 100 309 100"/><circle class="ring" cx="33" cy="22" r="5.1"/><circle cx="33" cy="22" r="3.3"/></g><g class="regular"><path d="M33 34 C154 34 165 100 309 100"/><circle cx="33" cy="34" r="3.3"/></g><g class="regular"><path d="M33 46 C154 46 165 100 309 100"/><circle cx="33" cy="46" r="3.3"/></g><g class="regular"><path d="M33 58 C154 58 165 100 309 100"/><circle cx="33" cy="58" r="3.3"/></g><g class="highlight"><path d="M33 70 C154 70 165 100 309 100"/><circle class="ring" cx="33" cy="70" r="5.1"/><circle cx="33" cy="70" r="3.3"/></g><g class="regular"><path d="M33 82 C154 82 165 100 309 100"/><circle cx="33" cy="82" r="3.3"/></g><g class="regular"><path d="M33 94 C154 94 165 100 309 100"/><circle cx="33" cy="94" r="3.3"/></g><g class="regular"><path d="M33 106 C154 106 165 100 309 100"/><circle cx="33" cy="106" r="3.3"/></g><g class="regular"><path d="M33 118 C154 118 165 100 309 100"/><circle cx="33" cy="118" r="3.3"/></g><g class="highlight"><path d="M33 130 C154 130 165 100 309 100"/><circle class="ring" cx="33" cy="130" r="5.1"/><circle cx="33" cy="130" r="3.3"/></g><g class="regular"><path d="M33 142 C154 142 165 100 309 100"/><circle cx="33" cy="142" r="3.3"/></g><g class="regular"><path d="M33 154 C154 154 165 100 309 100"/><circle cx="33" cy="154" r="3.3"/></g><g class="highlight"><path d="M33 166 C154 166 165 100 309 100"/><circle class="ring" cx="33" cy="166" r="5.1"/><circle cx="33" cy="166" r="3.3"/></g><g class="regular"><path d="M33 178 C154 178 165 100 309 100"/><circle cx="33" cy="178" r="3.3"/></g><g class="regular"><path d="M33 190 C154 190 165 100 309 100"/><circle cx="33" cy="190" r="3.3"/></g></g>
+      <circle cx="314" cy="100" r="27" fill="#f9f9f4" stroke="currentColor" opacity=".42"/>
+      <circle cx="314" cy="100" r="20" fill="currentColor"/>
+      <text text-anchor="middle" x="314" y="106.5" fill="white" font-family="Georgia,serif" font-style="italic" font-size="20">Q</text>
+    </svg>
+    <div class="choice"><label for="count">只知道数量</label><label for="assignment">知道具体来源</label></div>
+    <div class="explain" aria-live="polite"><span class="when-which">图中的四个圈标出了具有保证的来源。</span><span class="when-count">知道有四个来源提供保证，具体是哪四个仍未知。</span></div>
+    </fieldset></figure>
+  <section id="abstract" class="abstract essay">
+    <h2>知道有几个，和知道是哪几个，差多少？</h2>
+    <p>设想有 16 个来源，每个都提供同样多的带标签样本。对某个分类器，若它在目标总体上的错误率比类内最优值高 10 个百分点，那么在其中 4 个来源上，它的错误率就至少高 5 个百分点。这样的保证对类中的每个分类器都成立，而且始终由同一组来源提供。</p>
+    <p>每条观测的来源标签都已知。难点在于，学习者可能只知道有 4 个来源提供这项保证，却不知道它们是哪 4 个。其他来源也可能有用，只是没有同样的保证。</p>
+    <p>论文给出一种只用数据的学习规则。即使连数量也不知道，它仍然可以达到仅知道数量时的极小极大速率。如果事先知道具体是哪些来源，目标超额风险还可以进一步降低。</p>
+  </section>
+  <aside class="margin">
+    <h2 class="eyebrow">最坏情形下的收益量级</h2>
+    <div class="bigmath"><div class="math-scroll"><math data-tex="\max\{1,(N/d)^{1/4}\}" display="block"><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>d</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup><mo stretchy="false">}</mo></mrow></math></div></div>
+    <p>这里比较期望超额风险，假设没有目标样本，且不要求所有来源都满足统一的正下界。<math data-tex="N"><mrow><mi>N</mi></mrow></math> 为来源数，<math data-tex="d"><mrow><mi>d</mi></mrow></math> 为 VC 维数。</p>
+    <a class="under" href="#price">查看一般公式 ↓</a>
+    <div class="topics"><h3>相关主题</h3><p>多源迁移学习、二分类、超额风险、极小极大速率、来源选择、多任务学习</p></div>
+  </aside>
+</div>
+<section id="results" class="results">
+  <div class="section-head"><h2>主要结果与证明位置</h2><a href="paper.html#section-2">原文第 2 节 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a></div>
+  <p class="setup">各来源分别提供 <math data-tex="n"><mrow><mi>n</mi></mrow></math> 条带标签样本，目标总体提供 <math data-tex="n_Q"><mrow><msub><mi>n</mi><mi>Q</mi></msub></mrow></math> 条。所有观测相互独立。已知的可数分类器类具有有限 VC 维数 <math data-tex="d\geqslant1"><mrow><mi>d</mi><mo>⩾</mo><mn>1</mn></mrow></math>，其中有一个分类器在所有来源和目标总体上同时最优。文中的超额风险以各总体上的类内最优错误率为基准。</p>
+  <article id="adaptation" class="finding"><div class="locator"><a class="eyebrow" href="paper.html#theorem-2-1">定理 2.1 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a href="multisource-adaptation-v1.pdf#page=9">PDF 第 9 页</a></div>
+    <div class="essay"><h3>不知道各来源的迁移保证，能否达到已知保证列表时的速率？</h3>
+    <p>可以。对于任一目标超额风险为 <math data-tex="v"><mrow><mi>v</mi></mrow></math> 的类内分类器，对应来源上的超额风险至少为 <math data-tex="b_i(v)"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow></math>。每个 <math data-tex="b_i"><mrow><msub><mi>b</mi><mi>i</mi></msub></mrow></math> 都是从 <math data-tex="[0,1]"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math> 到 <math data-tex="[0,1]"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math> 的连续函数，且 <math data-tex="b_i(v)/v"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>v</mi></mrow></math> 在 <math data-tex="v&gt;0"><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 时非递减。保证和来源之间的对应关系须对所有分类器同时成立。</p>
+    <p>只给出保证列表、不说明各项对应哪个来源时，最优速率可由一个连列表也不知道的规则达到，误差只差通用常数因子。该规则对每对分类器比较目标样本上的证据、全部来源的总分、最强若干来源的正得分和不同阈值下的平滑得分。置信水平也无需作为输入。</p>
+    <p class="read-next"><a href="paper.html#equation-3-2">四个检验</a> · <a href="paper.html#section-7">上界证明</a> · <a href="paper.html#section-8">匹配下界</a></p></div>
+  </article>
+  <article id="price" class="finding"><div class="locator"><a class="eyebrow" href="paper.html#theorem-2-2">定理 2.2 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a href="multisource-adaptation-v1.pdf#page=10">PDF 第 10 页</a></div>
+    <div class="essay"><h3>事先知道对应关系，最多能省下多少风险？</h3>
+    <p>把同时知道保证列表和对应关系的学习者称为 oracle。假设每个来源满足 <math data-tex="b_i(v)\geqslant(v/2)^\rho"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>⩾</mo><mo stretchy="false">(</mo><mi>v</mi><mi mathvariant="normal">/</mi><mn>2</mn><msup><mo stretchy="false">)</mo><mi>ρ</mi></msup></mrow></math>，其中 <math data-tex="1\leqslant\rho\leqslant\infty"><mrow><mn>1</mn><mo>⩽</mo><mi>ρ</mi><mo>⩽</mo><mi mathvariant="normal">∞</mi></mrow></math>。对期望取 <math data-tex="D=d"><mrow><mi>D</mi><mo>=</mo><mi>d</mi></mrow></math>，对 <math data-tex="1-\delta"><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow></math> 分位数取 <math data-tex="D=d+\log(1/\delta)"><mrow><mi>D</mi><mo>=</mo><mi>d</mi><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>δ</mi><mo stretchy="false">)</mo></mrow></math>，这里 <math data-tex="0&lt;\delta\leqslant1/16"><mrow><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>⩽</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>16</mn></mrow></math>。</p>
+    <p>以 oracle 风险为分母，只知道列表时的最坏风险比，与连列表也未知时单一规则能达到的最佳最坏风险比，具有相同量级。</p>
+    <div class="wide-eq duo"><div class="math-scroll"><math data-tex="L=\min\left\{\frac{N}{D},\frac{Nn}{n_Q},\left(\frac{Nn}{D}\right)^{1-1/\rho}\right\}," display="block"><mrow><mi>L</mi><mo>=</mo><mi>min</mi><mo>⁡</mo><mrow><mo fence="true">{</mo><mfrac><mi>N</mi><mi>D</mi></mfrac><mo separator="true">,</mo><mfrac><mrow><mi>N</mi><mi>n</mi></mrow><msub><mi>n</mi><mi>Q</mi></msub></mfrac><mo separator="true">,</mo><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>N</mi><mi>n</mi></mrow><mi>D</mi></mfrac><mo fence="true">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>ρ</mi></mrow></msup><mo fence="true">}</mo></mrow><mo separator="true">,</mo></mrow></math></div><div class="math-scroll"><math data-tex="\Gamma_{\mathrm{perm}}\asymp\Gamma_{\mathrm{ad}}\asymp [\max\{1,L\}]^{1/4}." display="block"><mrow><msub><mi mathvariant="normal">Γ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>≍</mo><msub><mi mathvariant="normal">Γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>≍</mo><mo stretchy="false">[</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>L</mi><mo stretchy="false">}</mo><msup><mo stretchy="false">]</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup><mi mathvariant="normal">.</mi></mrow></math></div></div>
+    <p>若 <math data-tex="n_Q=0"><mrow><msub><mi>n</mi><mi>Q</mi></msub><mo>=</mo><mn>0</mn></mrow></math>，约定 <math data-tex="Nn/n_Q=\infty"><mrow><mi>N</mi><mi>n</mi><mi mathvariant="normal">/</mi><msub><mi>n</mi><mi>Q</mi></msub><mo>=</mo><mi mathvariant="normal">∞</mi></mrow></math>，并取 <math data-tex="1/\infty=0"><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi mathvariant="normal">∞</mi><mo>=</mo><mn>0</mn></mrow></math>。在没有目标样本、<math data-tex="\rho=\infty"><mrow><mi>ρ</mi><mo>=</mo><mi mathvariant="normal">∞</mi></mrow></math> 且 <math data-tex="N\geqslant d"><mrow><mi>N</mi><mo>⩾</mo><mi>d</mi></mrow></math> 的情形下，最坏期望风险比的量级是 <math data-tex="N/d"><mrow><mi>N</mi><mi mathvariant="normal">/</mi><mi>d</mi></mrow></math> 的四次方根。增加每个来源的样本量可以同时降低两种风险，但未必能缩小两者的比值。</p>
+    <p>固定 <math data-tex="\rho&gt;1"><mrow><mi>ρ</mi><mo>&gt;</mo><mn>1</mn></mrow></math> 时，面对所有符合此下界的保证列表，要一致达到 oracle 速率，充要条件是 <math data-tex="N=O(\max\{D,n_Q/n\})"><mrow><mi>N</mi><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>D</mi><mo separator="true">,</mo><msub><mi>n</mi><mi>Q</mi></msub><mi mathvariant="normal">/</mi><mi>n</mi><mo stretchy="false">}</mo><mo stretchy="false">)</mo></mrow></math>。</p>
+    <p class="read-next"><a href="paper.html#section-9">第 9 节证明</a></p></div>
+  </article>
+  <article id="informative" class="finding"><div class="locator"><a class="eyebrow" href="paper.html#corollary-2-1">推论 2.1 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a href="multisource-adaptation-v1.pdf#page=11">PDF 第 11 页</a></div>
+    <div class="essay"><h3>只有 <i>k</i> 个来源提供保证时，具体速率是多少？</h3>
+    <p>设 <math data-tex="n_Q=0"><mrow><msub><mi>n</mi><mi>Q</mi></msub><mo>=</mo><mn>0</mn></mrow></math>，保证列表中有 <math data-tex="k"><mrow><mi>k</mi></mrow></math> 项为 <math data-tex="v/2"><mrow><mi>v</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></math>，其余为零。记</p>
+    <div class="wide-eq"><div class="math-scroll"><math data-tex="a=\sqrt{\frac{D}{kn}},\qquad b=\sqrt{\frac{1}{n}\log\left(1+\frac{ND}{k^2}\right)}." display="block"><mrow><mi>a</mi><mo>=</mo><msqrt><mfrac><mi>D</mi><mrow><mi>k</mi><mi>n</mi></mrow></mfrac></msqrt><mo separator="true">,</mo><mspace width="2em"/><mi>b</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mi>log</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>N</mi><mi>D</mi></mrow><msup><mi>k</mi><mn>2</mn></msup></mfrac><mo fence="true">)</mo></mrow></mrow></msqrt><mi mathvariant="normal">.</mi></mrow></math></div></div>
+    <p>已知是哪 <math data-tex="k"><mrow><mi>k</mi></mrow></math> 个来源时，风险为 <math data-tex="\min\{1,a\}"><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">}</mo></mrow></math> 量级。仅知道 <math data-tex="k"><mrow><mi>k</mi></mrow></math> 时，风险为 <math data-tex="\min\{1,\max\{a,b\}\}"><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">}</mo><mo stretchy="false">}</mo></mrow></math> 量级。即使 <math data-tex="k"><mrow><mi>k</mi></mrow></math> 未知，论文的规则也能达到后一速率。若 <math data-tex="N\geqslant D"><mrow><mi>N</mi><mo>⩾</mo><mi>D</mi></mrow></math> 且 <math data-tex="k\asymp\sqrt{ND}"><mrow><mi>k</mi><mo>≍</mo><msqrt><mrow><mi>N</mi><mi>D</mi></mrow></msqrt></mrow></math>，已知对应关系的收益可达 <math data-tex="(N/D)^{1/4}"><mrow><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="normal">/</mi><mi>D</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup></mrow></math> 量级。</p>
+    <p class="read-next"><a href="paper.html#proof-1">推论 2.1 的证明</a></p></div>
+  </article>
+  <article id="pooling" class="finding"><div class="locator"><a class="eyebrow" href="paper.html#proposition-2-1">命题 2.1 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a><a href="multisource-adaptation-v1.pdf#page=12">PDF 第 12 页</a></div>
+    <div class="essay"><h3>直接合并所有来源的数据行不行？</h3>
+    <p>设 <math data-tex="d=1"><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow></math> 且没有目标样本，<math data-tex="k"><mrow><mi>k</mi></mrow></math> 项保证为 <math data-tex="v/2"><mrow><mi>v</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow></math>，其余为零。直接合并样本后做经验风险最小化，最坏期望超额风险的量级为 <math data-tex="\min\{1,\sqrt N/(k\sqrt n)\}"><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><msqrt><mi>N</mi></msqrt><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>k</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow></math>。</p>
+    <p>取 <math data-tex="n=N"><mrow><mi>n</mi><mo>=</mo><mi>N</mi></mrow></math>。若只有一个来源提供保证，合并样本的风险在最坏情形下不会趋于零。当 <math data-tex="k"><mrow><mi>k</mi></mrow></math> 与 <math data-tex="\sqrt N"><mrow><msqrt><mi>N</mi></msqrt></mrow></math> 同阶时，合并已经能达到只知道数量时的最优速率，但知道来源身份仍有帮助。</p>
+    <div class="compare"><table><caption>最坏期望超额风险的量级</caption><thead><tr><th scope="col">保证数量</th><th scope="col">合并样本</th><th scope="col">只知数量</th><th scope="col">已知对应关系</th></tr></thead><tbody><tr><th scope="row"><math data-tex="k=1"><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math></th><td><math data-tex="1"><mrow><mn>1</mn></mrow></math></td><td><math data-tex="\sqrt{(\log N)/N}"><mrow><msqrt><mrow><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>N</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>N</mi></mrow></msqrt></mrow></math></td><td><math data-tex="N^{-1/2}"><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></math></td></tr><tr><th scope="row"><math data-tex="k\asymp\sqrt N"><mrow><mi>k</mi><mo>≍</mo><msqrt><mi>N</mi></msqrt></mrow></math></th><td><math data-tex="N^{-1/2}"><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></math></td><td><math data-tex="N^{-1/2}"><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></math></td><td><math data-tex="N^{-3/4}"><mrow><msup><mi>N</mi><mrow><mo>−</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup></mrow></math></td></tr></tbody></table></div>
+    <p class="read-next"><a href="paper.html#appendix-A">合并样本的证明</a> · <a href="paper.html#remark-B-4">注记 B.4</a></p></div>
+  </article>
+</section>
+<section class="context finding" id="context"><div class="locator"><span class="eyebrow">适用范围</span><a href="paper.html#references">39 条参考文献 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a></div>
+<div class="essay"><h2>与已有工作的关系</h2>
+<p><a href="paper.html#ref-HKpre">Hanneke 与 Kpotufe（2022）</a>研究了来源排序能提供多少帮助。<a href="paper.html#ref-HX">Hanneke 与 Xu（2026）</a>进一步询问，只靠数据能达到什么速率，能否由同一算法实现。本文讨论各来源样本量相等、Bernstein 类条件指数为零的情形。指数为正的一般问题仍然开放。</p>
+<p><a href="paper.html#ref-CM">Chakraborty 与 Maity（2026）</a>研究了未知来源偏差下的参数估计问题。本文考察共享最优分类器时的目标超额分类风险。在固定来源数下，文中最坏风险比保持有界。</p>
+<p class="read-next"><a href="paper.html#appendix-B">更多比较</a> · <a href="paper.html#remark-B-5">与子矩阵检测的联系</a></p>
+</div></section>
+<section id="cite" class="citebox">
+  <h2>引用与文件</h2><div class="filecols"><div>
+  <p class="biblio" lang="en">Su, Zi-Yao (2026). <i>The price of adaptation in classification with multiple sources</i>. Preprint, version 1. <a href="https://suzytongxue.github.io/multisource-adaptation/">https://suzytongxue.github.io/multisource-adaptation/</a></p>
+  <nav class="downloads" aria-label="下载引用"><a href="citation.bib" download>BibTeX ↓</a><a href="citation.ris" download>RIS ↓</a><a href="citation.json" download>CSL-JSON ↓</a><a href="CITATION.cff" download>CFF ↓</a></nav></div>
+  <div class="filelist"><a href="multisource-adaptation-v1.pdf">英文论文 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="paper.html">完整网页 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="selected-results.pdf">一页导读 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="results.txt">纯文本结果 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="SHA256SUMS.txt">校验清单 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a></div></div>
+  <p class="statement"><a href="paper.html#ai-statement">AI 使用说明见论文第 41 页。</a></p></section>
+</main>
+
+<footer class="end wrap"><span>Zi-Yao Su <span class="dot"></span> Preprint v1</span><a href="https://github.com/suzytongxue/multisource-adaptation/releases/tag/v1" rel="noreferrer">GitHub v1 <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4.5 3H13v8.5"/></svg></a><a href="#top">返回顶部 ↑</a></footer>
+</body>
+</html>

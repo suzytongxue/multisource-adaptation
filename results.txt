@@ -1,0 +1,150 @@
+The price of adaptation in classification with multiple sources
+Zi-Yao Su
+Preprint v1 · 29 December 2026 · 43 pages
+
+Results and assumptions in plain text
+=====================================
+
+What is the price of adaptation in multi-source transfer learning?
+
+For binary classification with a shared optimal classifier, a single rule
+using only data attains the minimax rate available to a learner that knows
+the list of source guarantees without their assignment. An oracle that
+knows which source has each guarantee can do better. With no target data,
+the worst-case ratio for expected target excess risk, taken over all
+admissible lists, is of order max{1, (N/d)^(1/4)}. N counts the sources and
+d is the VC dimension. See Theorems 2.1 and 2.2 on pages 9 and 10.
+
+This guide gives rates up to universal constant factors. In the formulas,
+"asymp" means equality in order. All logarithms are natural.
+
+
+1. Model and scope  |  Section 2, pages 5–7
+-------------------------------------------
+
+There are n >= 1 labeled examples from each of N >= 1 sources and n_Q >= 0
+labeled examples from a target population Q. Observations are independent.
+The source of every observation is known. A known countable class of binary
+classifiers has finite VC dimension d >= 1. A common classifier minimizes
+the risk in that class under all N sources and under Q.
+
+For a classifier h, its excess risk on a population is its error rate
+minus the smallest error rate in the class on that population. Let v be
+its target excess risk. A list of N continuous functions b_i from [0,1]
+to [0,1] specifies transfer guarantees. Each b_i(v)/v is nondecreasing
+for v > 0. The source assigned guarantee i must have excess risk at
+least b_i(v). The same assignment must work for every h in the class.
+
+The list-only learner knows the functions but not the assignment.
+The oracle knows both. The adaptive learner receives neither.
+
+For expected positive-part target excess risk use D = d.
+For the (1 - delta)-quantile use D = d + log(1/delta), 0 < delta <= 1/16.
+The lower bounds also allow randomized rules and classifiers outside
+the class. The proposed rule returns a member of the class.
+
+
+2. What minimax rates can one adaptive learner attain?
+   Theorem 2.1, page 9  |  Definitions (2.4)–(2.7)
+-----------------------------------------------------
+
+At each v sort the N values sqrt(n) b_i(v) in nonincreasing order,
+writing x_1 through x_N. Put chi_n(x) = sqrt((1 + x^2/n)^n - 1).
+
+  J_oracle(v) = n_Q v^2 + sum_{i=1}^N x_i^2
+
+  J_list(v)   = n_Q v^2 + min_{s=0,...,N} [
+                   sum_{i=1}^s x_i^2
+                   + (sum_{i=s+1}^N chi_n(x_i))^2 / (N-s) ]
+
+The fraction is zero for s = N. For either information function J, the
+corresponding radius is the infimum of v in [0,1] with J(v) >= D. Use 1
+if the set is empty. Each minimax risk is of the order of its radius.
+
+A single rule that does not know the list, assignment or confidence
+level attains the list-only rate simultaneously. Its four tests compare
+pairs of classifiers using the target sample, the pooled source score,
+the largest positive source scores and smoothed threshold scores.
+
+Rule and proof locations
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#theorem-2-1
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#equation-3-2
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#section-7
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#section-8
+
+
+3. How much does knowing the assignment help?
+   Theorem 2.2, page 10  |  Formula (2.8), proof in Section 9
+--------------------------------------------------------------
+
+Assume b_i(v) >= (v/2)^rho for every source, with 1 <= rho <= infinity.
+Take the supremum of the list-only minimax risk divided by the oracle
+risk over this family of lists. The resulting ratio and the optimal
+worst-case ratio to the oracle for a rule given neither list nor assignment
+are both of order
+
+  [max{1, min{N/D, N n/n_Q, (N n/D)^(1-1/rho)}}]^(1/4).
+
+Use N n/n_Q = infinity at n_Q = 0 and 1/rho = 0 at rho = infinity.
+For fixed rho > 1, the oracle rate is uniformly attainable if and only if
+N = O(max{D, n_Q/n}). For rho = 1 the ratio is always bounded.
+
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#theorem-2-2
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#section-9
+
+
+4. How many informative sources, and which ones?
+   Corollary 2.1, page 11  |  Formula (2.9)
+------------------------------------------------
+
+Let n_Q = 0. Exactly k of the listed guarantees equal v/2 and the other
+N-k guarantees equal zero. A zero lower bound does not rule out an
+informative source. For 1 <= k <= N, define
+
+  a = sqrt(D/(k n))
+  b = sqrt(log(1 + N D/k^2)/n).
+
+  Oracle minimax risk         asymp  min{1, a}
+  Count-only minimax risk     asymp  min{1, max{a, b}}
+
+Knowing only k and knowing neither k nor the assignment give the same
+rate. For N >= D and k of order sqrt(N D), advance knowledge of the
+assignment improves the rate by a factor of order (N/D)^(1/4).
+
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#corollary-2-1
+
+
+5. When does pooling fail?
+   Proposition 2.1, page 12  |  Appendix A and Remark B.4
+----------------------------------------------------------
+
+Keep the preceding example with d = 1. For pooled empirical risk
+minimization, worst-case expected target excess risk is of order
+
+  min{1, sqrt(N)/(k sqrt(n))}.
+
+For n = N and k = 1, pooled risk stays bounded away from zero.
+The count-only learner achieves order sqrt(log(N)/N). The oracle
+achieves order N^(-1/2). When n = N and k is of order sqrt(N), both
+pooling and the count-only learner attain order N^(-1/2), while the
+oracle attains order N^(-3/4).
+
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#proposition-2-1
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#appendix-A
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#remark-B-4
+
+
+6. What is left open?
+---------------------
+
+The paper addresses the data-only rate questions of Hanneke and Xu
+(2026) for equal source sample sizes and Bernstein class exponent zero.
+The general positive-exponent problem remains open here. The paper
+does not establish computational efficiency. Remark B.5 discusses
+the connection with submatrix detection.
+
+The author's AI statement is on page 41. The PDF is the reference
+version for notation, mathematical statements and page numbers.
+
+  https://suzytongxue.github.io/multisource-adaptation/multisource-adaptation-v1.pdf
+  https://suzytongxue.github.io/multisource-adaptation/paper.html#references

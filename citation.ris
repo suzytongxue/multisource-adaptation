@@ -1,0 +1,19 @@
+TY  - UNPB
+TI  - The price of adaptation in classification with multiple sources
+AU  - Su, Zi-Yao
+LA  - en
+N1  - Preprint, version 1
+PY  - 2026
+DA  - 2026/12/29
+UR  - https://suzytongxue.github.io/multisource-adaptation/
+L1  - https://suzytongxue.github.io/multisource-adaptation/multisource-adaptation-v1.pdf
+KW  - multisource transfer learning
+KW  - binary classification
+KW  - minimax rates
+KW  - excess risk
+KW  - VC dimension
+KW  - price of adaptation
+KW  - multitask learning
+KW  - source selection
+AB  - We study binary classification with independent labeled samples of equal size from N sources. Suppose the same classifier minimizes the error rate in a given class on every source and on the target population. A competitor with a much higher target error rate may still be nearly as accurate on most sources. We ask how much it helps to know which sources reveal this difference. A classifier's excess risk on a population is the gap between its error rate and the minimum in the class. Suppose, for example, that we have no target data and that on each of k sources this gap is at least half the target gap for every classifier in the class. We give an algorithm that, without knowing k, attains the best rate available to a learner told only k. Knowing which k sources these are can be far more valuable. For a class of VC dimension d ≤ N, this information reduces the minimax expected excess risk on the target by a factor of order (N/d)^(1/4) when k ≍ √(Nd). More generally, we allow labeled target data and guarantees that vary with the source and the size of the target gap. For any such list of guarantees, we determine the minimax rates with and without knowing which guarantee applies to each source. Even without the list, our algorithm attains the rate for a learner who knows the list alone. In the absence of target data, the example above already gives the largest possible gain from knowing the assignment, up to constant factors.
+ER  -
